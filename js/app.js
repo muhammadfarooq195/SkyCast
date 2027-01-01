@@ -419,11 +419,8 @@
         }
         const hourlyList = document.getElementById("hourlyForecastList");
         if (hourlyList) {
-            const todayHourly = today
-                ? hourly.filter((item) => item.time.slice(0, 10) === today.date)
-                : [];
             hourlyList.innerHTML =
-                todayHourly.slice(0, 6)
+                hourly.slice(0, 6)
                     .map(
                         (item) => `
           <div class="hourly-item ${item.isNow ? "now" : ""}">

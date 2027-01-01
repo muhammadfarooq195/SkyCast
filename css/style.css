@@ -208,8 +208,8 @@ ul {
   display: none !important;
 }
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -220,6 +220,9 @@ ul {
 }
 [data-theme="light"] ::-webkit-scrollbar-thumb {
   background: rgba(19, 34, 26, 0.18);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 /* APP SHELL LAYOUT */
 .app-container {
@@ -1190,17 +1193,22 @@ ul {
   min-height: 0;
 }
 .hourly-item {
-  min-width: 54px;
+  box-sizing: border-box;
+  width: 58px;
+  min-width: 58px;
   height: 108px;
   background: var(--bg-subcard);
   border: 1px solid var(--border-color);
   border-radius: 999px;
-  padding: 10px 4px;
+  padding: 8px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 9px;
   flex-shrink: 0;
+  overflow: hidden;
+  text-align: center;
   transition: all var(--transition);
 }
 .hourly-item.now {
@@ -1208,23 +1216,31 @@ ul {
   border-color: var(--border-strong);
 }
 .hourly-time {
-  font-size: 0.56rem;
+  width: 100%;
+  font-size: 0.58rem;
   line-height: 1;
   white-space: nowrap;
-  font-weight: 700;
-  color: var(--text-secondary);
+  text-align: center;
+  font-weight: 800;
+  color: var(--text-primary);
 }
 .hourly-item.now .hourly-time {
   color: var(--accent);
 }
 .hourly-item svg {
+  display: block;
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
   color: var(--accent);
 }
 .hourly-temp {
+  width: 100%;
   font-size: 0.88rem;
   font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 .hourly-empty {
   align-self: center;
