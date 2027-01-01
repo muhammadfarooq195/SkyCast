@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast — Weather Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/skycast-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="brand-logo" data-view="dashboard" aria-label="SkyCast dashboard">
+          <div class="logo-badge">
+            <img src="assets/images/skycast-logo.svg" alt="" />
+          </div>
+          <span class="brand-name">SkyCast</span>
+        </a>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Close Menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" aria-label="Dashboard" title="Dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="locations" aria-label="My Locations" title="My Locations">
+          <i data-lucide="map-pin"></i>
+          <span>My Locations</span>
+        </button>
+        <button class="nav-item" data-view="settings" aria-label="Settings" title="Settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="api-badge" aria-label="Powered by Open-Meteo" title="Powered by Open-Meteo">
+          <i data-lucide="radio"></i>
+          <span>Powered by Open-Meteo</span>
+        </div>
+      </div>
+    </aside>
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button
+            class="icon-btn sidebar-toggle-btn"
+            id="openSidebarBtn"
+            aria-label="Expand navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            title="Expand navigation"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="search-wrapper">
+            <form class="search-form" id="searchForm" autocomplete="off">
+              <i data-lucide="search" class="search-icon"></i>
+              <input
+                type="text"
+                id="citySearchInput"
+                placeholder="Search city (e.g., Bahawalpur, London)..."
+                aria-label="Search city"
+              />
+              <button type="submit" class="search-submit-btn" aria-label="Search">
+                Search
+              </button>
+            </form>
+            <ul class="search-dropdown hidden" id="searchDropdown"></ul>
+          </div>
+        </div>
+        <div class="top-bar-actions">
+          <button class="action-btn" id="currentLocationBtn" title="Use Current Location">
+            <i data-lucide="locate-fixed"></i>
+            <span class="btn-label">Current Location</span>
+          </button>
+          <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Switch Theme">
+            <i data-lucide="sun" id="themeIcon"></i>
+          </button>
+        </div>
+      </header>
+      <div class="status-banner error-banner hidden" id="errorBanner" role="alert">
+        <i data-lucide="alert-circle"></i>
+        <span id="errorMessage">Something went wrong.</span>
+        <button class="close-banner-btn" id="closeErrorBtn" aria-label="Dismiss error">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading weather data...</p>
+      </div>
+      <main class="view-section active" id="view-dashboard">
+        <div class="dashboard-grid">
+          <div class="dashboard-left">
+            <section class="card current-weather-card" id="currentWeatherCard">
+              <div class="current-header">
+                <div class="location-row">
+                  <i data-lucide="map-pin"></i>
+                  <h1 id="cityName">Loading...</h1>
+                </div>
+                <div class="current-header-actions">
+                  <div class="unit-toggle current-unit-toggle" role="group" aria-label="Temperature unit">
+                    <button class="unit-btn active" data-unit="C">°C</button>
+                    <button class="unit-btn" data-unit="F">°F</button>
+                  </div>
+                  <button class="icon-btn save-city-btn" id="saveCityBtn" title="Save to My Locations">
+                    <i data-lucide="bookmark"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="current-body">
+                <div class="current-reading">
+                  <div class="current-status">
+                    <p class="current-label">Weather</p>
+                    <p class="current-date" id="currentDate">Now</p>
+                  </div>
+                  <div class="current-temp" id="currentTemp">--°C</div>
+                  <div class="condition-info">
+                    <p class="weather-condition" id="weatherCondition">--</p>
+                    <p class="feels-like">Feels like <span id="feelsLikeTemp">--°</span></p>
+                  </div>
+                </div>
+                <div class="weather-visual" id="currentWeatherIcon">
+                  <img src="assets/images/weather-partly-cloudy.svg" alt="Partly cloudy" />
+                </div>
+              </div>
+              <div class="current-footer">
+                <div class="high-low">
+                  <span><i data-lucide="arrow-up"></i> High: <strong id="maxTemp">--°</strong><small id="maxTempTime">--:--</small></span>
+                  <span><i data-lucide="arrow-down"></i> Low: <strong id="minTemp">--°</strong><small id="minTempTime">--:--</small></span>
+                </div>
+              </div>
+            </section>
+            <section class="card hourly-section">
+              <div class="section-header">
+                <h2>Today</h2>
+              </div>
+              <div class="today-forecast-layout">
+                <div class="hourly-forecast-column">
+                  <div class="hourly-list" id="hourlyForecastList"></div>
+                  <div class="tomorrow-forecast">
+                    <div class="tomorrow-summary">
+                      <strong>Tomorrow</strong>
+                      <span id="tomorrowCondition">--</span>
+                    </div>
+                    <strong class="tomorrow-temp" id="tomorrowTemp">--°</strong>
+                    <img
+                      id="tomorrowWeatherIcon"
+                      src="assets/images/weather-partly-cloudy.svg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <aside class="sun-info-panel" aria-label="Sunrise, sunset and daylight">
+                  <div class="sun-info-item">
+                    <span>Sunrise</span>
+                    <strong id="sunriseTime">--:--</strong>
+                  </div>
+                  <div class="sun-info-item">
+                    <span>Sunset</span>
+                    <strong id="sunsetTime">--:--</strong>
+                  </div>
+                  <div class="sun-info-item day-length-item">
+                    <span>Day Length</span>
+                    <strong id="dayLength">--</strong>
+                  </div>
+                </aside>
+              </div>
+            </section>
+            <section class="card other-cities-section">
+              <div class="section-header">
+                <h2>Other Cities</h2>
+                <button class="text-btn" data-view="all-cities">View All</button>
+              </div>
+              <div class="other-cities-list" id="otherCitiesList"></div>
+            </section>
+          </div>
+          <div class="dashboard-right">
+            <section class="card highlights-section">
+              <div class="section-header">
+                <h2>Today's Highlights</h2>
+              </div>
+              <div class="highlights-grid">
+                <div class="highlight-card rain-highlight-card">
+                  <div class="highlight-top">
+                    <span>Chance of Rain</span>
+                    <i data-lucide="cloud-rain"></i>
+                  </div>
+                  <div class="rain-chart" id="rainChart" role="img" aria-label="Daily rain probability chart">
+                    <div class="rain-chart-plot">
+                      <div class="rain-chart-y-axis" aria-hidden="true">
+                        <span>100%</span>
+                        <span>50%</span>
+                        <span>0%</span>
+                      </div>
+                      <div class="rain-chart-bars" id="rainChartBars"></div>
+                    </div>
+                    <div class="rain-chart-labels" id="rainChartLabels"></div>
+                  </div>
+                  <div class="highlight-footer">
+                    <span class="highlight-value" id="rainChanceValue">--%</span>
+                    <p class="highlight-note" id="rainNote">--</p>
+                  </div>
+                </div>
+                <div class="highlight-card uv-highlight-card">
+                  <div class="highlight-top">
+                    <span>UV Index</span>
+                    <i data-lucide="sun"></i>
+                  </div>
+                  <div class="uv-gauge" id="uvGauge" role="img" aria-label="UV index gauge">
+                    <svg viewBox="0 0 120 70" aria-hidden="true">
+                      <path class="uv-gauge-track" d="M 12 60 A 48 48 0 0 1 108 60" pathLength="100" />
+                      <path class="uv-gauge-progress" id="uvGaugeProgress" d="M 12 60 A 48 48 0 0 1 108 60" pathLength="100" />
+                    </svg>
+                    <div class="uv-gauge-reading">
+                      <strong><span id="uvValue">--</span><small>/11</small></strong>
+                      <span id="uvNote">--</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="highlight-card wind-highlight-card">
+                  <div class="highlight-top">
+                    <span>Wind Status</span>
+                    <i data-lucide="wind"></i>
+                  </div>
+                  <div class="wind-meter" id="windMeter" role="img" aria-label="Wind speed meter">
+                    <div class="wind-meter-bars" id="windMeterBars"></div>
+                  </div>
+                  <div class="highlight-footer">
+                    <span class="highlight-value" id="windValue">-- km/h</span>
+                    <p class="highlight-note" id="windNote">--</p>
+                  </div>
+                </div>
+                <div class="highlight-card humidity-highlight-card">
+                  <div class="highlight-top">
+                    <span>Humidity</span>
+                    <i data-lucide="droplets"></i>
+                  </div>
+                  <div class="humidity-visual" id="humidityVisual" aria-hidden="true">
+                    <img src="assets/images/weather-cloudy.svg" alt="" />
+                    <div class="humidity-drops"></div>
+                  </div>
+                  <div class="highlight-footer">
+                    <span class="highlight-value" id="humidityValue">--%</span>
+                    <p class="highlight-note" id="humidityNote">--</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="card forecast-section">
+              <div class="section-header">
+                <h2>7-Day Forecast</h2>
+              </div>
+              <div class="forecast-list" id="sevenDayForecastList"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+      <section class="view-section hidden" id="view-all-cities">
+        <div class="card">
+          <div class="section-header">
+            <h2>All Cities</h2>
+          </div>
+          <p class="city-directory-hint">
+            Browse popular cities below, or search for any city using the search bar above.
+          </p>
+          <div class="saved-locations-grid" id="allCitiesGrid"></div>
+        </div>
+      </section>
+      <section class="view-section hidden" id="view-locations">
+        <div class="card">
+          <div class="section-header">
+            <h2>My Locations</h2>
+            <button class="action-btn danger-btn" id="clearLocationsBtn" title="Clear saved cities">
+              <i data-lucide="trash-2"></i>
+              <span>Clear Saved</span>
+            </button>
+          </div>
+          <div class="saved-locations-grid" id="savedLocationsGrid">
+            <p class="empty-locations-state" id="emptyLocationsState">
+              No saved cities yet. Save a city from the dashboard to see it here.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="view-section hidden" id="view-settings">
+        <div class="card settings-card">
+          <div class="section-header">
+            <h2>Preferences & Settings</h2>
+          </div>
+          <div class="setting-row">
+            <div>
+              <h3>Appearance Theme</h3>
+              <p>Switch between Dark Forest Green and Clean Light mode.</p>
+            </div>
+            <button class="action-btn" id="settingsThemeBtn">Toggle Theme</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <h3>Temperature Unit</h3>
+              <p>Choose Celsius (°C) or Fahrenheit (°F) across the dashboard.</p>
+            </div>
+            <div class="unit-toggle" id="settingsUnitToggle">
+              <button class="unit-btn active" data-unit="C">°C</button>
+              <button class="unit-btn" data-unit="F">°F</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <h3>Reset Saved Data</h3>
+              <p>Clear saved cities and reset preferences to default.</p>
+            </div>
+            <button class="action-btn danger-btn" id="resetAppBtn">Reset App</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

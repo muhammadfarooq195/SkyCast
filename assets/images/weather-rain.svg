@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <defs>
+    <linearGradient id="cloud" x1="40" y1="25" x2="104" y2="87" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FCFF"/>
+      <stop offset="1" stop-color="#8DC8ED"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="48" y1="92" x2="48" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DE1FF"/>
+      <stop offset="1" stop-color="#2388E8"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 78a25 25 0 0 1 24-25 34 34 0 0 1 65-7 22 22 0 0 1 7 43H37a19 19 0 0 1-17-11Z" fill="url(#cloud)" stroke="#6DAFD9" stroke-width="3"/>
+  <path d="M48 96c0 8-7 13-7 19a7 7 0 0 0 14 0c0-6-7-11-7-19ZM82 96c0 8-7 13-7 19a7 7 0 0 0 14 0c0-6-7-11-7-19ZM116 96c0 8-7 13-7 19a7 7 0 0 0 14 0c0-6-7-11-7-19Z" fill="url(#drop)"/>
+</svg>

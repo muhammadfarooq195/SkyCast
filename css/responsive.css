@@ -1,0 +1,343 @@
+/* DESKTOP CARD HEIGHTS (>= 1121px) */
+@media (min-width: 1121px) {
+  .top-bar .sidebar-toggle-btn {
+    display: none;
+  }
+  .dashboard-grid {
+    align-items: stretch;
+  }
+  .dashboard-right > .highlights-section,
+  .dashboard-right > .forecast-section {
+    flex: 1 1 auto;
+  }
+  .current-weather-card {
+    min-height: 330px;
+  }
+  .current-body {
+    min-height: 140px;
+  }
+  .weather-visual {
+    height: 150px;
+  }
+  .hourly-section {
+    height: 330px;
+    min-height: 330px;
+  }
+  .hourly-item {
+    height: 114px;
+  }
+  .tomorrow-forecast {
+    min-height: 78px;
+  }
+  .tomorrow-forecast img {
+    height: 60px;
+  }
+  .sun-info-panel {
+    min-height: 250px;
+  }
+  .highlight-card {
+    min-height: 160px;
+    padding: 14px;
+    gap: 6px;
+  }
+  .rain-chart {
+    min-height: 66px;
+    padding-top: 4px;
+  }
+  .rain-chart-plot {
+    height: 52px;
+  }
+  .rain-chart-bar {
+    max-height: 46px;
+  }
+  .uv-gauge {
+    min-height: 70px;
+  }
+  .uv-gauge svg {
+    height: 68px;
+  }
+  .wind-meter {
+    min-height: 70px;
+  }
+  .wind-meter-bars {
+    height: 48px;
+  }
+  .humidity-visual {
+    min-height: 70px;
+  }
+  .humidity-visual > img {
+    height: 50px;
+  }
+  .city-mini-card {
+    min-height: 155px;
+  }
+  .forecast-list {
+    gap: 8px;
+  }
+  .forecast-row {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+}
+@media (min-width: 1121px) and (max-width: 1336px) {
+  .highlights-section {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .forecast-row {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+/* LARGE TABLET / SMALL LAPTOP (<= 1120px) */
+@media (max-width: 1120px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-left,
+  .dashboard-right {
+    display: contents;
+  }
+  .current-weather-card {
+    order: 1;
+  }
+  .hourly-section {
+    order: 2;
+  }
+  .highlights-section {
+    order: 3;
+  }
+  .forecast-section {
+    order: 4;
+  }
+  .other-cities-section {
+    order: 5;
+  }
+  .main-wrapper {
+    padding: 0 22px 28px;
+  }
+}
+/* TABLET & MOBILE DRAWER (<= 900px) */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 248px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding: 24px 18px;
+    transform: translateX(-100%);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+  }
+  .sidebar-header {
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+  .brand-logo {
+    width: auto;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .brand-name {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sidebar-nav {
+    gap: 6px;
+  }
+  .nav-item {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .nav-item > span,
+  .api-badge > span {
+    display: inline-block;
+    max-width: none;
+    opacity: 1;
+  }
+  .sidebar-footer .api-badge {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.active {
+    display: block;
+  }
+  .top-bar .sidebar-toggle-btn,
+  .sidebar .mobile-close-btn {
+    display: grid;
+  }
+  .top-bar {
+    height: auto;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .top-bar-left {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+  .top-bar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* MOBILE PHONES (<= 640px) */
+@media (max-width: 640px) {
+  .main-wrapper {
+    padding: 0 14px 24px;
+  }
+  .hourly-section {
+    height: auto;
+    min-height: 320px;
+    padding: 18px 16px;
+  }
+  .today-forecast-layout {
+    grid-template-columns: 1fr;
+  }
+  .hourly-list {
+    min-height: 100px;
+  }
+  .sun-info-panel {
+    display: grid;
+    min-height: 0;
+    margin-top: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+  .sun-info-item strong,
+  .day-length-item strong {
+    font-size: 0.82rem;
+  }
+  .card {
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+  }
+  .location-row h1 {
+    font-size: 1.3rem;
+  }
+  .current-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 18px;
+  }
+  .current-reading {
+    flex: 1;
+  }
+  .current-temp {
+    font-size: clamp(2.35rem, 8vw, 3rem);
+  }
+  .weather-visual {
+    width: 92px;
+    height: 100px;
+    padding: 4px;
+  }
+  .current-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .highlight-card {
+    padding: 14px 12px;
+  }
+  .highlight-value {
+    font-size: 1.25rem;
+  }
+  .forecast-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 11px 12px;
+  }
+  .forecast-cond {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .saved-locations-grid {
+    grid-template-columns: 1fr;
+  }
+  .other-cities-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .city-mini-card {
+    min-height: 112px;
+    padding: 10px;
+  }
+  .city-mini-bottom {
+    gap: 4px;
+  }
+  .city-mini-temp {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+  }
+  .city-mini-icon {
+    width: 64px;
+    height: 56px;
+  }
+}
+/* EXTRA SMALL PHONES (<= 420px) */
+@media (max-width: 420px) {
+  .current-header {
+    gap: 6px;
+  }
+  .current-header-actions {
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .city-mini-icon {
+    width: 46px;
+    height: 40px;
+  }
+  .location-row {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+  .location-row h1 {
+    font-size: 0.8rem;
+  }
+  .current-unit-toggle .unit-btn {
+    padding: 4px 8px;
+  }
+  .save-city-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .search-submit-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+  .action-btn span {
+    display: none;
+  }
+  .action-btn {
+    padding: 9px 11px;
+  }
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+  .current-temp {
+    font-size: 2.4rem;
+  }
+  .high-low,
+  .sun-times {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
