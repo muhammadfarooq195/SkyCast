@@ -1,6 +1,12 @@
 # 🌦️ SkyCast — Modern Weather Dashboard
 
-**SkyCast** is a responsive, real-time weather dashboard built with semantic HTML5, modular CSS3, and Vanilla JavaScript [0.1.4, 0.1.5, 0.1.6, 0.1.7, 0.1.8, 0.1.9]. Powered by the free **Open-Meteo API**, it delivers live forecasts, interactive visual weather highlights, city search with autocomplete, GPS geolocation, saved locations, and persistent Dark/Light themes without requiring an API key [0.1.4, 0.1.5, 0.1.6].
+**SkyCast** is a responsive, real-time weather dashboard built with semantic HTML5, modular CSS3, and Vanilla JavaScript. Powered by the free **Open-Meteo API**, it delivers live forecasts, interactive visual weather highlights, city search with autocomplete, GPS geolocation, saved locations, and persistent Dark/Light themes without requiring an API key [0.1.4, 0.1.5, 0.1.6].
+
+---
+
+## 🌐 Live Demo
+
+- **Live Website:** [SkyCast Weather Forecast Dashboard](https://muhammadfarooq195.github.io/SkyCast/)
 
 ---
 
@@ -58,13 +64,10 @@ SkyCast/
 
 1. Clone or download this repository:
 
-   git clone:  https://github.com/muhammadfarooq195/apple-store-ecommerce.git
-
+   git clone: 
+   https://github.com/muhammadfarooq195/SkyCast.git
+   
 2. Open the project folder and launch `index.html` directly in any modern web browser (or via VS Code Live Server).
-
-## 🌐 Live Demo
-
-- **Live Website:** [Apple Store E-Commerce](https://muhammadfarooq195.github.io/apple-store-ecommerce/)
 
 
 ## 👨‍💻 Author
